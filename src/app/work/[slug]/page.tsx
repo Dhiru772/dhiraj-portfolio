@@ -35,7 +35,7 @@ export default async function WorkCaseStudy({ params }: PageProps) {
   if (!project) notFound();
 
   return (
-    <article className="pt-24 md:pt-32">
+    <article className="pt-32 md:pt-40">
       <header className="shell">
         <Link
           href="/work"

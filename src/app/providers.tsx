@@ -20,7 +20,7 @@ function getSnapshot(): "light" | "dark" {
 }
 
 function getServerSnapshot(): "light" | "dark" {
-  return "light";
+  return "dark";
 }
 
 /**

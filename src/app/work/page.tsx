@@ -18,11 +18,16 @@ export default function WorkIndex() {
   const projects = getAllProjects();
 
   return (
-    <div className="pt-24 md:pt-36">
+    <div className="pt-32 md:pt-40">
       <section className="shell">
         <Reveal>
-          <p className="t-label">Work</p>
-          <h1 className="t-h1 mt-6 max-w-2xl">
+          <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
+            <p className="t-label">Work</p>
+            <p className="t-mono text-muted">
+              Index — {String(projects.length).padStart(2, "0")}
+            </p>
+          </div>
+          <h1 className="t-h1 mt-8 max-w-3xl">
             Things I built, and what building them taught me.
           </h1>
           <p className="t-lead mt-6 max-w-xl text-muted">

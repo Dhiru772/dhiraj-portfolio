@@ -5,8 +5,6 @@ import Script from "next/script";
 import Providers from "./providers";
 import Header from "./components/site/Header";
 import Footer from "./components/site/Footer";
-import ContourProgress from "./components/site/ContourProgress";
-import Altitude from "./components/site/Altitude";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -73,10 +71,9 @@ const bootScript = `
   root.classList.add('js');
   var stored = null;
   try { stored = localStorage.getItem('theme'); } catch (e) {}
-  var hour = new Date().getHours();
   var theme = stored === 'day' || stored === 'night'
     ? stored
-    : (hour >= 6 && hour < 19 ? 'day' : 'night');
+    : 'night';
   root.setAttribute('data-mode', theme);
 })();
 `;
@@ -104,11 +101,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <Providers>
-          <ContourProgress />
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <Altitude />
         </Providers>
       </body>
     </html>

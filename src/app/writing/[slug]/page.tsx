@@ -42,7 +42,7 @@ export default async function WritingPost({ params }: PageProps) {
   const previous = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
 
   return (
-    <article className="pt-24 md:pt-32">
+    <article className="pt-32 md:pt-40">
       <header className="shell">
         <Link
           href="/writing"

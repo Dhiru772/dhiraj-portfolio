@@ -30,11 +30,14 @@ const CHRONICLE = [
 
 export default function AboutPage() {
   return (
-    <div className="pt-24 md:pt-36">
+    <div className="pt-32 md:pt-40">
       <section className="shell">
         <Reveal>
-          <p className="t-label">About</p>
-          <h1 className="t-h1 mt-6 max-w-3xl">
+          <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
+            <p className="t-label">About</p>
+            <p className="t-mono text-muted">Kathmandu, Nepal</p>
+          </div>
+          <h1 className="t-h1 mt-8 max-w-3xl">
             A developer from Kathmandu, and a few other things.
           </h1>
         </Reveal>

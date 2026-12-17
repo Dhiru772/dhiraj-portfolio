@@ -141,7 +141,7 @@ export default function SongPlayer({ src, peaks, title }: Props) {
                     y={(HEIGHT - height) / 2}
                     width={barWidth}
                     height={height}
-                    fill="var(--line)"
+                    fill="color-mix(in srgb, var(--text) 30%, transparent)"
                   />
                 );
               })}

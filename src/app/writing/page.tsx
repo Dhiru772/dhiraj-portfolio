@@ -14,11 +14,16 @@ export default function WritingIndex() {
   const posts = getAllBlogPosts();
 
   return (
-    <div className="pt-24 md:pt-36">
+    <div className="pt-32 md:pt-40">
       <section className="shell">
         <Reveal>
-          <p className="t-label">Writing</p>
-          <h1 className="t-h1 mt-6 max-w-2xl">
+          <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
+            <p className="t-label">Writing</p>
+            <p className="t-mono text-muted">
+              Index — {String(posts.length).padStart(2, "0")}
+            </p>
+          </div>
+          <h1 className="t-h1 mt-8 max-w-3xl">
             Notes on software, and the ideas that hang around it.
           </h1>
           <p className="t-lead mt-6 max-w-xl italic text-muted">
