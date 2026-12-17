@@ -7,8 +7,8 @@
 
 /* ------------------------------------------------------------------
    Tokens
-   Golden hour: warm paper by day, warm ink by night. The hero is
-   always a dark film still, so it keeps its own fixed light values.
+   Golden hour: warm paper by day, warm ink by night. The hero grades
+   itself per mode: a dark film still at night, sunlit haze by day.
 ------------------------------------------------------------------ */
 
 :root {
@@ -78,6 +78,8 @@ html[data-mode="night"] {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    transition: background-color 0.5s ease;
   }
 
   body {
@@ -479,13 +481,440 @@ html.js .reveal[data-in="true"] {
    Cinematic shell
 ------------------------------------------------------------------ */
 
+/* Floating glass bar: a beveled, lit-from-above slab tilted toward you. */
+.nav-stage {
+  perspective: 1200px;
+}
+
 .nav-glass {
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
-  backdrop-filter: blur(16px) saturate(1.1);
+  --nav-fg: #f4ecdd;
+  --nav-fg-soft: rgba(244, 236, 221, 0.58);
+  --nav-hover-bg: rgba(255, 255, 255, 0.08);
+  --nav-chip-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+  --nav-chip-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 6px 14px -8px rgba(0, 0, 0, 0.7);
+  --nav-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.07) 38%,
+    rgba(11, 8, 6, 0.46) 39%,
+    rgba(11, 8, 6, 0.66) 100%
+  );
+  --nav-border: rgba(255, 255, 255, 0.14);
+  --nav-border-top: rgba(255, 255, 255, 0.36);
+  --nav-border-bottom: rgba(0, 0, 0, 0.62);
+  --nav-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 0 16px 24px -18px rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 22px -10px rgba(0, 0, 0, 0.55),
+    0 30px 60px -26px rgba(0, 0, 0, 0.85);
+  --nav-shadow-scrolled:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    inset 0 16px 24px -18px rgba(255, 255, 255, 0.55),
+    0 2px 0 rgba(255, 255, 255, 0.07),
+    0 16px 34px -14px rgba(0, 0, 0, 0.7),
+    0 42px 80px -30px rgba(0, 0, 0, 0.9);
+  --nav-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.02));
+  --nav-streak: rgba(255, 255, 255, 0.34);
+  --nav-cat-filter: brightness(0) invert(1) drop-shadow(0 5px 5px rgba(0, 0, 0, 0.55));
+  --nav-icon-border: rgba(255, 255, 255, 0.12);
+  --nav-icon-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  --nav-icon-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 10px -4px rgba(0, 0, 0, 0.6);
+
+  /* Sun / moon switch tokens (inherited by the toggle below). */
+  --switch-track: linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.08));
+  --switch-border: rgba(255, 255, 255, 0.14);
+  --switch-border-top: rgba(0, 0, 0, 0.5);
+  --switch-border-bottom: rgba(255, 255, 255, 0.22);
+  --switch-track-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  --switch-knob-bg: linear-gradient(180deg, #fff9ee 0%, #eadbc4 100%);
+  --switch-knob-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 3px rgba(160, 130, 90, 0.35),
+    0 1px 0 rgba(0, 0, 0, 0.45),
+    0 7px 12px -4px rgba(0, 0, 0, 0.75);
+  --switch-active: #2a1a0c;
+  --switch-idle: rgba(244, 236, 221, 0.45);
+
+  position: relative;
+  isolation: isolate;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid var(--nav-border);
+  border-top-color: var(--nav-border-top);
+  border-bottom-color: var(--nav-border-bottom);
+  box-shadow: var(--nav-shadow);
+  transform: rotateX(2deg);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.55s ease,
+    background 0.5s ease,
+    border-color 0.5s ease;
+  will-change: transform;
+}
+
+/* Day: frosted morning glass, ink text, dark knob. */
+html[data-mode="day"] .nav-glass {
+  --nav-fg: #24170c;
+  --nav-fg-soft: rgba(36, 23, 12, 0.66);
+  --nav-hover-bg: rgba(23, 16, 9, 0.06);
+  --nav-chip-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55));
+  --nav-chip-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(110, 82, 48, 0.16),
+    0 8px 16px -10px rgba(80, 52, 22, 0.5);
+  --nav-bg: linear-gradient(
+    180deg,
+    rgba(255, 252, 246, 0.84) 0%,
+    rgba(249, 242, 230, 0.6) 46%,
+    rgba(243, 234, 220, 0.68) 100%
+  );
+  --nav-border: rgba(255, 255, 255, 0.6);
+  --nav-border-top: rgba(255, 255, 255, 0.95);
+  --nav-border-bottom: rgba(110, 82, 48, 0.24);
+  --nav-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(110, 82, 48, 0.16),
+    inset 0 16px 24px -18px rgba(255, 255, 255, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 12px 24px -14px rgba(90, 62, 30, 0.34),
+    0 32px 64px -30px rgba(90, 62, 30, 0.4);
+  --nav-shadow-scrolled:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(110, 82, 48, 0.2),
+    inset 0 16px 24px -18px rgba(255, 255, 255, 1),
+    0 2px 0 rgba(255, 255, 255, 0.65),
+    0 18px 34px -16px rgba(90, 62, 30, 0.42),
+    0 44px 84px -34px rgba(90, 62, 30, 0.5);
+  --nav-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.04));
+  --nav-streak: rgba(255, 255, 255, 0.95);
+  --nav-cat-filter: brightness(0) drop-shadow(0 5px 5px rgba(70, 45, 20, 0.35));
+  --nav-icon-border: rgba(110, 82, 48, 0.18);
+  --nav-icon-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.45));
+  --nav-icon-shadow:
+    inset 0 1px 0 #ffffff,
+    0 5px 12px -6px rgba(80, 52, 22, 0.5);
+  --switch-track: linear-gradient(180deg, rgba(110, 82, 48, 0.22), rgba(255, 255, 255, 0.55));
+  --switch-border: rgba(255, 255, 255, 0.65);
+  --switch-border-top: rgba(110, 82, 48, 0.35);
+  --switch-border-bottom: rgba(255, 255, 255, 0.9);
+  --switch-track-shadow:
+    inset 0 2px 4px rgba(110, 82, 48, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.5);
+  --switch-knob-bg: linear-gradient(180deg, #3d2915 0%, #1c1209 100%);
+  --switch-knob-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.35),
+    0 7px 12px -4px rgba(70, 45, 20, 0.55);
+  --switch-active: #f4ecdd;
+  --switch-idle: rgba(36, 23, 12, 0.45);
+}
+
+.nav-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top-half gloss sheen. */
+.nav-glass::before {
+  content: "";
+  position: absolute;
+  inset: 1px 14px auto 14px;
+  height: 46%;
+  border-radius: 999px 999px 48% 48% / 999px 999px 100% 100%;
+  background: var(--nav-gloss);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.55s ease;
+}
+
+/* Specular streak near the brand. */
+.nav-glass::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  top: -2px;
+  width: 20%;
+  height: 70%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, var(--nav-streak), transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.nav-glass.is-scrolled {
+  transform: rotateX(0deg) translateY(-2px) scale(1.004);
+  box-shadow: var(--nav-shadow-scrolled);
+}
+
+.nav-brand {
+  color: var(--nav-fg);
+  transition: opacity 0.25s ease;
+}
+
+.nav-brand:hover {
+  opacity: 0.82;
+}
+
+.nav-cat {
+  filter: var(--nav-cat-filter);
+  transition: transform 0.5s ease-out, filter 0.5s ease;
+}
+
+.nav-link {
+  color: var(--nav-fg-soft);
+}
+
+.nav-link:hover {
+  color: var(--nav-fg);
+  background: var(--nav-hover-bg);
+}
+
+.nav-icon-btn {
+  border: 1px solid var(--nav-icon-border);
+  background: var(--nav-icon-bg);
+  color: var(--nav-fg-soft);
+  box-shadow: var(--nav-icon-shadow);
+}
+
+.nav-icon-btn:hover {
+  color: var(--nav-fg);
+}
+
+/* Active nav item becomes a tiny raised glass chip. */
+.nav-chip-active {
+  color: var(--nav-fg);
+  background: var(--nav-chip-bg);
+  box-shadow: var(--nav-chip-shadow);
+}
+
+.nav-chip {
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.nav-chip:hover {
+  transform: translateY(-1px);
+}
+
+.nav-chip:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Sun / moon switch: a recessed glass track with a lit knob. */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 64px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--switch-border);
+  border-top-color: var(--switch-border-top);
+  border-bottom-color: var(--switch-border-bottom);
+  background: var(--switch-track);
+  box-shadow: var(--switch-track-shadow);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.theme-switch:hover {
+  transform: translateY(-1px);
+}
+
+.theme-switch:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.theme-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--switch-knob-bg);
+  box-shadow: var(--switch-knob-shadow);
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background 0.45s ease;
+}
+
+html[data-mode="night"] .theme-switch-knob {
+  transform: translateX(30px);
+}
+
+.theme-switch-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  color: var(--switch-idle);
+  transition: color 0.35s ease;
+}
+
+html[data-mode="day"] .theme-switch-sun,
+html[data-mode="night"] .theme-switch-moon {
+  color: var(--switch-active);
+}
+
+html[data-mode="night"] .theme-switch-sun,
+html[data-mode="day"] .theme-switch-moon {
+  color: var(--switch-idle);
+}
+
+/* Hero palette, switched by the site's day/night attribute. */
+.hero {
+  --hero-bg: #0b0806;
+  --hero-fg: #f4ecdd;
+  --hero-fg-soft: rgba(244, 236, 221, 0.6);
+  --hero-meta: rgba(244, 236, 221, 0.62);
+  --hero-rule: rgba(255, 255, 255, 0.16);
+  --hero-accent: #e39a4c;
+  --hero-cta-bg: #f4ecdd;
+  --hero-cta-fg: #0b0806;
+  --hero-cta-arrow-bg: #0b0806;
+  --hero-cta-arrow-fg: #f4ecdd;
+  --hero-media-filter: sepia(0.2) saturate(1.16) contrast(1.05) brightness(0.9);
+  --hero-scrim-top: linear-gradient(to bottom, rgba(11, 8, 6, 0.78), transparent);
+  --hero-scrim-bottom: linear-gradient(
+    to top,
+    #0b0806 1%,
+    rgba(11, 8, 6, 0.82) 34%,
+    rgba(11, 8, 6, 0.18) 70%,
+    transparent 100%
+  );
+  --hero-glow: radial-gradient(58% 52% at 22% 88%, rgba(227, 154, 76, 0.3), transparent 72%);
+  --hero-glow-blend: screen;
+  --hero-vignette: inset 0 0 180px 50px rgba(0, 0, 0, 0.55);
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+html[data-mode="day"] .hero {
+  --hero-bg: #f4eddf;
+  --hero-fg: #171009;
+  --hero-fg-soft: rgba(23, 16, 9, 0.68);
+  --hero-meta: rgba(23, 16, 9, 0.74);
+  --hero-rule: rgba(23, 16, 9, 0.2);
+  --hero-accent: #a8541b;
+  --hero-cta-bg: #171009;
+  --hero-cta-fg: #f4ecdd;
+  --hero-cta-arrow-bg: #f4ecdd;
+  --hero-cta-arrow-fg: #171009;
+  --hero-media-filter: sepia(0.16) saturate(1.14) contrast(1.02) brightness(1.06);
+  --hero-scrim-top: linear-gradient(
+    to bottom,
+    rgba(244, 237, 223, 0.94),
+    rgba(244, 237, 223, 0.44) 50%,
+    transparent 100%
+  );
+  --hero-scrim-bottom: linear-gradient(
+    to top,
+    #f4eddf 2%,
+    rgba(244, 237, 223, 0.9) 30%,
+    rgba(244, 237, 223, 0.38) 60%,
+    transparent 88%
+  );
+  --hero-glow:
+    radial-gradient(46% 52% at 19% 46%, rgba(255, 245, 228, 0.78), transparent 72%),
+    radial-gradient(32% 40% at 78% 50%, rgba(255, 245, 228, 0.82), transparent 74%);
+  --hero-glow-blend: normal;
+  --hero-vignette: inset 0 0 160px 24px rgba(244, 237, 223, 0.55);
+}
+
+.hero-fg {
+  color: var(--hero-fg);
+}
+
+.hero-fg-soft {
+  color: var(--hero-fg-soft);
+}
+
+.hero-accent {
+  color: var(--hero-accent);
+}
+
+.hero-meta {
+  color: var(--hero-meta);
+}
+
+.hero-rule {
+  background: var(--hero-rule);
+}
+
+.hero-border {
+  border-color: var(--hero-rule);
+}
+
+.hero-cta {
+  background: var(--hero-cta-bg);
+  color: var(--hero-cta-fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html[data-mode="day"] .hero-cta {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 26px -14px rgba(60, 34, 10, 0.6);
+}
+
+.hero-cta:hover {
+  transform: translateY(-1px);
+}
+
+.hero-cta-arrow {
+  background: var(--hero-cta-arrow-bg);
+  color: var(--hero-cta-arrow-fg);
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-link {
+  color: var(--hero-fg-soft);
+  transition: color 0.25s ease;
+}
+
+.hero-link:hover {
+  color: var(--hero-fg);
+}
+
+.hero .plate-meta {
+  color: var(--hero-meta);
 }
 
 .hero-media img {
-  filter: sepia(0.2) saturate(1.16) contrast(1.05) brightness(0.9);
+  filter: var(--hero-media-filter);
+  transition: filter 0.6s ease;
 }
 
 .hero-media {
@@ -504,37 +933,33 @@ html.js .reveal[data-in="true"] {
 .hero-scrim-top {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 34%;
-  background: linear-gradient(to bottom, rgba(11, 8, 6, 0.74), transparent);
+  height: 36%;
+  background: var(--hero-scrim-top);
   pointer-events: none;
+  transition: opacity 0.5s ease;
 }
 
 .hero-scrim-bottom {
   position: absolute;
   inset: auto 0 0 0;
-  height: 78%;
-  background: linear-gradient(
-    to top,
-    #0b0806 1%,
-    rgba(11, 8, 6, 0.82) 34%,
-    rgba(11, 8, 6, 0.18) 70%,
-    transparent 100%
-  );
+  height: 82%;
+  background: var(--hero-scrim-bottom);
   pointer-events: none;
+  transition: opacity 0.5s ease;
 }
 
 .hero-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(58% 52% at 22% 88%, rgba(227, 154, 76, 0.3), transparent 72%);
-  mix-blend-mode: screen;
+  background: var(--hero-glow);
+  mix-blend-mode: var(--hero-glow-blend);
   pointer-events: none;
 }
 
 .film-vignette {
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 180px 50px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--hero-vignette);
   pointer-events: none;
 }
 
@@ -556,14 +981,14 @@ html.js .reveal[data-in="true"] {
   width: 1px;
   height: 46px;
   overflow: hidden;
-  background: rgba(244, 236, 221, 0.18);
+  background: var(--hero-rule);
 }
 
 .scroll-cue::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, var(--cream), transparent);
+  background: linear-gradient(to bottom, var(--hero-fg), transparent);
   transform-origin: top;
   animation: cue 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
