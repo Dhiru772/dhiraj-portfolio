@@ -12,6 +12,7 @@
   "dependencies": {
     "@astryxdesign/core": "^0.7.27",
     "@astryxdesign/theme-neutral": "^0.7.27",
+    "@lucasmarkes/hairline": "^0.5.1",
     "@prisma/client": "^6.19.3",
     "@stylexjs/stylex": "^0.19.2",
     "@supabase/ssr": "^0.10.3",

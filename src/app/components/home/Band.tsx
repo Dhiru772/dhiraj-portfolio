@@ -21,7 +21,7 @@ export default function Band() {
       <div className="shell py-20 md:py-24">
         <div className="grid gap-8 border-b border-line pb-10 md:grid-cols-12">
           <div className="md:col-span-3">
-            <p className="t-label">03 — Now</p>
+            <p className="t-label">04 — Now</p>
             <p className="t-mono mt-2 text-muted">Updated {now.updated}</p>
           </div>
 

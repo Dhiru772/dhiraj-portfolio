@@ -7,7 +7,7 @@ export default function Contact() {
       <Reveal>
         <div className="grid gap-12 border-t border-line pt-10 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
-            <p className="t-label">04 — Say hello</p>
+            <p className="t-label">05 — Say hello</p>
             <h2 className="t-h1 mt-6">
               Good things start
               <br />

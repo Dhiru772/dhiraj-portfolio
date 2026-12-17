@@ -19,6 +19,14 @@
   --ember: #a8452a;
   --cat-filter: brightness(0);
   color-scheme: light;
+
+  /* Hairline figures (@lucasmarkes/hairline): one stroke, one bright mark. */
+  --hairline-plate: #efebe2;
+  --hairline-hi: #a8452a;
+  --hairline-edge: #5f5a50;
+  --hairline-mid: #8d8577;
+  --hairline-lo: #cfc8b9;
+  --hairline-stroke: 1;
 }
 
 html[data-mode="night"] {
@@ -30,6 +38,12 @@ html[data-mode="night"] {
   --ember: #c4643f;
   --cat-filter: brightness(0) invert(1);
   color-scheme: dark;
+
+  --hairline-plate: #0b0b0c;
+  --hairline-hi: #d0734f;
+  --hairline-edge: #8b8778;
+  --hairline-mid: #55524a;
+  --hairline-lo: #26262a;
 }
 
 @theme inline {

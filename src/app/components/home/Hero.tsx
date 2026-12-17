@@ -46,7 +46,7 @@ export default function Hero() {
               {/* Low sun behind the arch */}
               <div
                 aria-hidden
-                className="absolute -left-5 top-[13%] h-20 w-20 rounded-full bg-ember/20 md:-left-8 md:h-24 md:w-24"
+                className="absolute -left-5 top-[13%] h-20 w-20 rounded-full border border-ember/60 md:-left-8 md:h-24 md:w-24"
               />
 
               {/* Contour lines drifting off the upper right */}
@@ -70,7 +70,7 @@ export default function Hero() {
               />
 
               {/* Arched photograph */}
-              <div className="photo group relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[3px] border border-line shadow-[0_36px_70px_-38px_rgba(20,19,15,0.55)]">
+              <div className="photo group relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[3px] border border-line">
                 <Image
                   src="/images/hero.jpg"
                   alt="Dhiraj standing on a ridge above Kathmandu, looking out over the valley"
