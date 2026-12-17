@@ -1,17 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TextInput } from "@astryxdesign/core/TextInput";
 
 type Status = { state: "idle" | "sending" | "sent" | "error"; message?: string };
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", project: "" });
   const [status, setStatus] = useState<Status>({ state: "idle" });
-
-  function update(field: keyof typeof form) {
-    return (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      setForm((prev) => ({ ...prev, [field]: event.target.value }));
-  }
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -40,70 +38,53 @@ export default function ContactForm() {
   const sending = status.state === "sending";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-8">
-      <div className="space-y-2">
-        <label htmlFor="name" className="t-label block">
-          Name
-        </label>
-        <input
-          id="name"
-          name="name"
-          value={form.name}
-          onChange={update("name")}
-          required
-          disabled={sending}
-          className="field"
-          placeholder="Your name"
-          autoComplete="name"
-        />
-      </div>
+    <form onSubmit={onSubmit} className="space-y-7">
+      <TextInput
+        label="Name"
+        htmlName="name"
+        value={form.name}
+        onChange={(value) => setForm((prev) => ({ ...prev, name: value }))}
+        placeholder="Your name"
+        autoComplete="name"
+        isRequired
+        isDisabled={sending}
+        width="100%"
+      />
 
-      <div className="space-y-2">
-        <label htmlFor="email" className="t-label block">
-          Email
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={update("email")}
-          required
-          disabled={sending}
-          className="field"
-          placeholder="you@somewhere.com"
-          autoComplete="email"
-        />
-      </div>
+      <TextInput
+        label="Email"
+        type="email"
+        htmlName="email"
+        value={form.email}
+        onChange={(value) => setForm((prev) => ({ ...prev, email: value }))}
+        placeholder="you@somewhere.com"
+        autoComplete="email"
+        isRequired
+        isDisabled={sending}
+        width="100%"
+      />
 
-      <div className="space-y-2">
-        <label htmlFor="project" className="t-label block">
-          The message
-        </label>
-        <textarea
-          id="project"
-          name="project"
-          value={form.project}
-          onChange={update("project")}
-          required
-          disabled={sending}
-          rows={4}
-          className="field"
-          placeholder="Tell me what is on your mind."
-        />
-      </div>
+      <TextArea
+        label="The message"
+        htmlName="project"
+        value={form.project}
+        onChange={(value) => setForm((prev) => ({ ...prev, project: value }))}
+        placeholder="Tell me what is on your mind."
+        rows={4}
+        isRequired
+        isDisabled={sending}
+        width="100%"
+      />
 
-      <div className="flex items-center gap-6">
-        <button
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+        <Button
           type="submit"
-          disabled={sending}
-          className="group inline-flex items-baseline gap-2 font-serif text-lg text-text transition-colors hover:text-ember disabled:opacity-50"
-        >
-          {sending ? "Sending" : "Send it"}
-          <span className="text-muted transition-transform duration-300 group-hover:translate-x-1">
-            →
-          </span>
-        </button>
+          variant="primary"
+          size="lg"
+          label={sending ? "Sending" : "Send it"}
+          isLoading={sending}
+          endContent={!sending ? <span aria-hidden="true">→</span> : undefined}
+        />
 
         <p role="status" aria-live="polite" className="t-note">
           {status.state === "sent" && "Sent. I will get back to you."}

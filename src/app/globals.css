@@ -1,4 +1,9 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "../themes/ridge/ridge.css";
 
 /* ------------------------------------------------------------------
    Tokens
@@ -16,7 +21,7 @@
   color-scheme: light;
 }
 
-html[data-theme="night"] {
+html[data-mode="night"] {
   --bg: #0b0b0c;
   --surface: #131315;
   --text: #e9e5db;
@@ -410,36 +415,22 @@ html.js .reveal[data-in="true"] {
   pointer-events: none;
 }
 
-/* ------------------------------------------------------------------
-   Forms — hairlines only, no boxes
------------------------------------------------------------------- */
+/* Text printed over the hero plate. Fixed light ink: the photograph under it is dark in both themes. */
+.plate-meta {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 230, 0.64);
+}
 
-.field {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.7rem 0;
-  color: var(--text);
+.plate-title {
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  transition: border-color 0.25s ease;
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+  color: #f5efe6;
 }
 
-.field::placeholder {
-  color: color-mix(in srgb, var(--muted) 70%, transparent);
-}
-
-.field:focus {
-  outline: none;
-  border-bottom-color: var(--ember);
-}
-
-.field:disabled {
-  opacity: 0.5;
-}
-
-textarea.field {
-  resize: vertical;
-  min-height: 7rem;
-}

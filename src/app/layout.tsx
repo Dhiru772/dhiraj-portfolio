@@ -1,7 +1,8 @@
+import "./globals.css";
 import type { Metadata } from "next";
 import { Newsreader, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
-import "./globals.css";
+import Providers from "./providers";
 import Header from "./components/site/Header";
 import Footer from "./components/site/Footer";
 import ContourProgress from "./components/site/ContourProgress";
@@ -76,7 +77,7 @@ const bootScript = `
   var theme = stored === 'day' || stored === 'night'
     ? stored
     : (hour >= 6 && hour < 19 ? 'day' : 'night');
-  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-mode', theme);
 })();
 `;
 
@@ -88,6 +89,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${newsreader.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
@@ -101,11 +103,13 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <ContourProgress />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <Altitude />
+        <Providers>
+          <ContourProgress />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <Altitude />
+        </Providers>
       </body>
     </html>
   );

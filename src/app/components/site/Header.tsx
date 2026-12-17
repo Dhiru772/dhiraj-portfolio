@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { IconButton } from "@astryxdesign/core/IconButton";
 
 const NAV = [
   { href: "/work", label: "Work" },
@@ -11,18 +13,29 @@ const NAV = [
   { href: "/about", label: "About" },
 ];
 
-function ThemeToggle() {
-  const [theme, setTheme] = useState<"day" | "night">("day");
+function subscribeMode(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-mode"],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    const current = document.documentElement.getAttribute("data-theme");
-    setTheme(current === "night" ? "night" : "day");
-  }, []);
+function getMode(): "day" | "night" {
+  return document.documentElement.getAttribute("data-mode") === "night" ? "night" : "day";
+}
+
+function getServerMode(): "day" | "night" {
+  return "day";
+}
+
+function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribeMode, getMode, getServerMode);
 
   function toggle() {
     const next = theme === "night" ? "day" : "night";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.setAttribute("data-mode", next);
     try {
       localStorage.setItem("theme", next);
     } catch {
@@ -31,23 +44,24 @@ function ThemeToggle() {
   }
 
   return (
-    <button
-      type="button"
+    <IconButton
+      label={theme === "night" ? "Switch to day" : "Switch to night"}
+      variant="ghost"
+      size="sm"
       onClick={toggle}
-      aria-label={theme === "night" ? "Switch to day" : "Switch to night"}
-      className="flex h-9 w-9 items-center justify-center text-muted transition-colors hover:text-ember"
-    >
-      {theme === "night" ? (
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
-        </svg>
-      ) : (
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
-        </svg>
-      )}
-    </button>
+      icon={
+        theme === "night" ? (
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+          </svg>
+        ) : (
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+          </svg>
+        )
+      }
+    />
   );
 }
 
@@ -62,10 +76,6 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -84,13 +94,19 @@ export default function Header() {
               : "border-b border-transparent"
           }`}
         >
-          <div className="shell-wide flex h-16 items-center justify-between md:h-20">
-            <Link href="/" className="group flex items-baseline gap-2.5">
-              <span className="font-serif text-[1.0625rem] tracking-tight text-text">
-                Dhiraj Sharma
-              </span>
-              <span className="t-mono hidden text-muted transition-colors group-hover:text-ember sm:inline">
-                dhiru.dev
+          <div className="shell-wide flex h-20 items-center justify-between">
+            <Link href="/" aria-label="dhiru.dev — home" className="group relative inline-flex items-center">
+              <span className="relative inline-block font-serif text-[1.3rem] font-normal leading-none tracking-[-0.02em] text-text transition-colors group-hover:text-ember">
+                dhiru<span className="text-ember">.</span>dev
+                <Image
+                  src="/cat-mark.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  priority
+                  className="pointer-events-none absolute bottom-[88%] left-[55%] h-auto w-[1.25em] origin-bottom transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:-rotate-3"
+                  style={{ filter: "var(--cat-filter)" }}
+                />
               </span>
             </Link>
 
@@ -147,6 +163,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setOpen(false)}
               className="group flex items-baseline justify-between border-b border-line py-4"
             >
               <span className="flex items-baseline gap-4">

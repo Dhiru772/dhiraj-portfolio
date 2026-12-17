@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TextInput } from "@astryxdesign/core/TextInput";
 
 interface Comment {
   id: string;
@@ -88,59 +91,43 @@ export default function CommentSection({ slug }: { slug: string }) {
 
       <form onSubmit={onSubmit} className="mt-8 space-y-6">
         <div className="grid gap-6 sm:grid-cols-2">
-          <div className="space-y-2">
-            <label htmlFor="comment-name" className="t-label block">
-              Name
-            </label>
-            <input
-              id="comment-name"
-              value={form.name}
-              onChange={(event) => setForm({ ...form, name: event.target.value })}
-              disabled={sending}
-              className="field"
-              autoComplete="name"
-            />
-          </div>
-          <div className="space-y-2">
-            <label htmlFor="comment-email" className="t-label block">
-              Email
-            </label>
-            <input
-              id="comment-email"
-              type="email"
-              value={form.email}
-              onChange={(event) => setForm({ ...form, email: event.target.value })}
-              disabled={sending}
-              className="field"
-              autoComplete="email"
-            />
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <label htmlFor="comment-message" className="t-label block">
-            Comment
-          </label>
-          <textarea
-            id="comment-message"
-            value={form.message}
-            onChange={(event) => setForm({ ...form, message: event.target.value })}
-            disabled={sending}
-            rows={4}
-            className="field"
-            placeholder="Email stays private."
+          <TextInput
+            label="Name"
+            value={form.name}
+            onChange={(value) => setForm({ ...form, name: value })}
+            isDisabled={sending}
+            autoComplete="name"
+            width="100%"
+          />
+          <TextInput
+            label="Email"
+            type="email"
+            value={form.email}
+            onChange={(value) => setForm({ ...form, email: value })}
+            isDisabled={sending}
+            autoComplete="email"
+            width="100%"
           />
         </div>
 
-        <div className="flex items-center gap-6">
-          <button
+        <TextArea
+          label="Comment"
+          value={form.message}
+          onChange={(value) => setForm({ ...form, message: value })}
+          isDisabled={sending}
+          rows={4}
+          placeholder="Email stays private."
+          width="100%"
+        />
+
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+          <Button
             type="submit"
-            disabled={sending}
-            className="group inline-flex items-baseline gap-2 font-serif text-lg transition-colors hover:text-ember disabled:opacity-50"
-          >
-            {sending ? "Posting" : "Post"}
-            <span className="text-muted transition-transform group-hover:translate-x-1">→</span>
-          </button>
+            variant="primary"
+            label={sending ? "Posting" : "Post"}
+            isLoading={sending}
+            endContent={!sending ? <span aria-hidden="true">→</span> : undefined}
+          />
           <p role="status" aria-live="polite" className="t-note">
             {sent && "Posted."}
             {error}

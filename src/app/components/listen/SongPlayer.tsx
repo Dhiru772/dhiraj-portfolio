@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds)) return "0:00";
@@ -80,23 +81,25 @@ export default function SongPlayer({ src, peaks, title }: Props) {
       <audio ref={audioRef} src={src} preload="metadata" />
 
       <div className="flex items-center gap-5 md:gap-7">
-        <button
-          type="button"
+        <Button
+          variant="primary"
+          size="lg"
+          isIconOnly
           onClick={toggle}
-          aria-label={playing ? `Pause ${title}` : `Play ${title}`}
-          className="group flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line text-text transition-colors hover:border-ember hover:text-ember"
-        >
-          {playing ? (
-            <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
-              <rect x="1" y="1" width="4" height="14" />
-              <rect x="9" y="1" width="4" height="14" />
-            </svg>
-          ) : (
-            <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true" className="ml-0.5">
-              <path d="M1 1.2v13.6L13 8 1 1.2Z" />
-            </svg>
-          )}
-        </button>
+          label={playing ? `Pause ${title}` : `Play ${title}`}
+          icon={
+            playing ? (
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="1" width="4" height="14" />
+                <rect x="9" y="1" width="4" height="14" />
+              </svg>
+            ) : (
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true" className="ml-0.5">
+                <path d="M1 1.2v13.6L13 8 1 1.2Z" />
+              </svg>
+            )
+          }
+        />
 
         <div className="min-w-0 flex-1">
           <div
