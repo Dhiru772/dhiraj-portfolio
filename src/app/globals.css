@@ -1,49 +1,445 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Tokens
+   Day = paper. Night = ink. Both are designed, not inverted.
+------------------------------------------------------------------ */
+
 :root {
-  --background: #0B0F19;
-  --foreground: #F9FAFB;
-  --accent-cyan: #38BDF8;
-  --accent-green: #10B981;
-  --surface: #161B26;
-  --text-secondary: #9CA3AF;
+  --bg: #efebe2;
+  --surface: #e7e2d7;
+  --text: #14130f;
+  --muted: #6c675d;
+  --line: #d3ccbd;
+  --ember: #a8452a;
+  --cat-filter: brightness(0);
+  color-scheme: light;
+}
+
+html[data-theme="night"] {
+  --bg: #0b0b0c;
+  --surface: #131315;
+  --text: #e9e5db;
+  --muted: #8b8778;
+  --line: #26262a;
+  --ember: #c4643f;
+  --cat-filter: brightness(0) invert(1);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent-cyan);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ember: var(--ember);
+
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, sans-serif;
-}
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------ */
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-@keyframes cat-breath {
-  0%, 100% {
-    transform: scaleY(1) scaleX(1);
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Paper grain. Static, cheap, and the thing that stops it looking like a screen. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------
+   Layout
+------------------------------------------------------------------ */
+
+.shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+.shell-wide {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+/* ------------------------------------------------------------------
+   Type
+------------------------------------------------------------------ */
+
+.t-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+}
+
+.t-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 300;
+}
+
+.t-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+.t-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.t-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+.t-body {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-note {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+   Long-form reading
+------------------------------------------------------------------ */
+
+.prose-fog {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.prose-fog > * + * {
+  margin-top: 1.4em;
+}
+
+.prose-fog p {
+  color: color-mix(in srgb, var(--text) 86%, var(--muted));
+}
+
+.prose-fog h1,
+.prose-fog h2,
+.prose-fog h3,
+.prose-fog h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.prose-fog h1 {
+  font-size: 2.2rem;
+  margin-top: 2.6em;
+}
+
+.prose-fog h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  margin-top: 2.4em;
+}
+
+.prose-fog h3 {
+  font-size: 1.3rem;
+  margin-top: 2em;
+}
+
+.prose-fog a {
+  color: var(--ember);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--ember) 40%, transparent);
+  transition: text-decoration-color 0.2s ease;
+}
+
+.prose-fog a:hover {
+  text-decoration-color: var(--ember);
+}
+
+.prose-fog strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prose-fog em {
+  font-style: italic;
+}
+
+.prose-fog ul,
+.prose-fog ol {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: item;
+}
+
+.prose-fog li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-block: 0.55em;
+  color: color-mix(in srgb, var(--text) 86%, var(--muted));
+}
+
+.prose-fog ul > li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--ember);
+}
+
+.prose-fog ol > li::before {
+  counter-increment: item;
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--ember);
+}
+
+.prose-fog blockquote {
+  margin-block: 2em;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--ember);
+}
+
+.prose-fog blockquote p {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.prose-fog hr {
+  border: 0;
+  height: 1px;
+  background: var(--line);
+  margin-block: 3em;
+}
+
+.prose-fog pre {
+  background: var(--surface);
+  border-left: 2px solid var(--line);
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose-fog code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  padding: 0.12em 0.35em;
+}
+
+.prose-fog pre code {
+  background: none;
+  padding: 0;
+  font-size: 1em;
+}
+
+.prose-fog img {
+  width: 100%;
+  height: auto;
+  margin-block: 2.2em;
+}
+
+.prose-fog > :first-child {
+  margin-top: 0;
+}
+
+/* ------------------------------------------------------------------
+   Interaction
+------------------------------------------------------------------ */
+
+.link-ember {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.25s ease, color 0.25s ease;
+}
+
+.link-ember:hover {
+  color: var(--ember);
+  text-decoration-color: var(--ember);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+
+/* Only hide before reveal when JS is actually running (class set inline in <head>),
+   so a broken bundle or a crawler still gets the full page. */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js .reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: scaleY(0.88) scaleX(1.05);
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
   }
 }
 
-.animate-cat-breath {
-  animation: cat-breath 4s ease-in-out infinite;
+/* ------------------------------------------------------------------
+   Imagery
+------------------------------------------------------------------ */
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
 }
 
-/* Hide default cursor on desktop when custom cursor is active */
-@media (pointer: fine) {
-  .custom-cursor-active,
-  .custom-cursor-active * {
-    cursor: none !important;
-  }
+.photo img {
+  object-fit: cover;
+  filter: contrast(1.02);
+}
+
+.photo-fade-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    color-mix(in srgb, var(--bg) 85%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Forms — hairlines only, no boxes
+------------------------------------------------------------------ */
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  transition: border-color 0.25s ease;
+}
+
+.field::placeholder {
+  color: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--ember);
+}
+
+.field:disabled {
+  opacity: 0.5;
+}
+
+textarea.field {
+  resize: vertical;
+  min-height: 7rem;
 }

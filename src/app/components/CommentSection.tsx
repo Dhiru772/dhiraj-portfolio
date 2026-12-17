@@ -1,186 +1,166 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from "react";
 
 interface Comment {
-    id: string;
-    name: string;
-    email: string;
-    message: string;
-    date: string;
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  date: string;
 }
 
-interface CommentSectionProps {
-    slug: string;
-}
+export default function CommentSection({ slug }: { slug: string }) {
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
 
-export default function CommentSection({ slug }: CommentSectionProps) {
-    const [comments, setComments] = useState<Comment[]>([]);
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [message, setMessage] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
-    const [successMessage, setSuccessMessage] = useState('');
-    const [errorMessage, setErrorMessage] = useState('');
+  useEffect(() => {
+    let alive = true;
 
-    // Fetch comments from API
-    useEffect(() => {
-        const fetchComments = async () => {
-            try {
-                setIsLoading(true);
-                const response = await fetch(`/api/comments/${slug}`);
-                if (!response.ok) throw new Error('Failed to fetch comments');
-                const data = await response.json();
-                setComments(data.comments || []);
-            } catch (error) {
-                console.error('Error fetching comments:', error);
-                setErrorMessage('Failed to load comments');
-            } finally {
-                setIsLoading(false);
-            }
-        };
+    async function load() {
+      try {
+        const response = await fetch(`/api/comments/${slug}`);
+        if (!response.ok) throw new Error("Could not load comments");
+        const data = await response.json();
+        if (alive) setComments(data.comments || []);
+      } catch {
+        if (alive) setError("Comments are unavailable right now.");
+      } finally {
+        if (alive) setLoading(false);
+      }
+    }
 
-        fetchComments();
-    }, [slug]);
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        if (!name.trim() || !email.trim() || !message.trim()) {
-            setErrorMessage('Please fill in all fields');
-            return;
-        }
-
-        setIsSubmitting(true);
-        setErrorMessage('');
-
-        try {
-            const response = await fetch(`/api/comments/${slug}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    name: name.trim(),
-                    email: email.trim(),
-                    message: message.trim(),
-                }),
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to post comment');
-            }
-
-            const newComment = await response.json();
-            setComments([newComment, ...comments]);
-
-            setName('');
-            setEmail('');
-            setMessage('');
-            setSuccessMessage('Comment posted successfully!');
-
-            setTimeout(() => setSuccessMessage(''), 3000);
-        } catch (error) {
-            console.error('Error posting comment:', error);
-            setErrorMessage('Failed to post comment. Please try again.');
-        } finally {
-            setIsSubmitting(false);
-        }
+    load();
+    return () => {
+      alive = false;
     };
+  }, [slug]);
 
-    return (
-        <section className="mt-20 pt-12 border-t border-[#38BDF8]/10">
-            <h2 className="text-3xl font-bold text-[#F9FAFB] mb-8">Comments & Reviews</h2>
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setError("All three fields, please.");
+      return;
+    }
 
-            {/* Comment Form */}
-            <div className="bg-[#161B26] border border-[#38BDF8]/10 rounded-xl p-8 mb-12">
-                <h3 className="text-xl font-semibold text-[#F9FAFB] mb-6">Leave a Review</h3>
+    setSending(true);
+    setError("");
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {/* Name Input */}
-                        <input
-                            type="text"
-                            placeholder="Your Name"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            className="w-full px-4 py-3 bg-[#0B0F19] border border-[#38BDF8]/20 rounded-lg text-[#F9FAFB] placeholder-[#6B7280] focus:outline-none focus:border-[#38BDF8] transition"
-                            disabled={isSubmitting}
-                        />
+    try {
+      const response = await fetch(`/api/comments/${slug}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+        }),
+      });
 
-                        {/* Email Input */}
-                        <input
-                            type="email"
-                            placeholder="Your Email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-3 bg-[#0B0F19] border border-[#38BDF8]/20 rounded-lg text-[#F9FAFB] placeholder-[#6B7280] focus:outline-none focus:border-[#38BDF8] transition"
-                            disabled={isSubmitting}
-                        />
-                    </div>
+      if (!response.ok) throw new Error("Could not post that");
 
-                    {/* Message Textarea */}
-                    <textarea
-                        placeholder="Share your thoughts, feedback, or review..."
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        rows={5}
-                        className="w-full px-4 py-3 bg-[#0B0F19] border border-[#38BDF8]/20 rounded-lg text-[#F9FAFB] placeholder-[#6B7280] focus:outline-none focus:border-[#38BDF8] transition resize-none"
-                        disabled={isSubmitting}
-                    />
+      const comment = await response.json();
+      setComments((prev) => [comment, ...prev]);
+      setForm({ name: "", email: "", message: "" });
+      setSent(true);
+      window.setTimeout(() => setSent(false), 4000);
+    } catch {
+      setError("Could not post that. Try again in a moment.");
+    } finally {
+      setSending(false);
+    }
+  }
 
-                    {/* Submit Button */}
-                    <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="px-6 py-3 bg-[#38BDF8] text-[#0B0F19] font-semibold rounded-lg hover:bg-[#0EA5E9] transition disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                        {isSubmitting ? 'Posting...' : 'Post Comment'}
-                    </button>
-                </form>
+  return (
+    <section className="mt-20 border-t border-line pt-8">
+      <h2 className="t-h3">Comments</h2>
+      <p className="t-note mt-2">
+        {loading
+          ? "Loading…"
+          : comments.length === 0
+            ? "No comments yet. Say something."
+            : `${comments.length} ${comments.length === 1 ? "comment" : "comments"}`}
+      </p>
 
-                {/* Success Message */}
-                {successMessage && (
-                    <div className="mt-4 p-3 bg-green-500/20 border border-green-500/50 rounded-lg text-green-400 text-sm">
-                        {successMessage}
-                    </div>
-                )}
+      <form onSubmit={onSubmit} className="mt-8 space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div className="space-y-2">
+            <label htmlFor="comment-name" className="t-label block">
+              Name
+            </label>
+            <input
+              id="comment-name"
+              value={form.name}
+              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              disabled={sending}
+              className="field"
+              autoComplete="name"
+            />
+          </div>
+          <div className="space-y-2">
+            <label htmlFor="comment-email" className="t-label block">
+              Email
+            </label>
+            <input
+              id="comment-email"
+              type="email"
+              value={form.email}
+              onChange={(event) => setForm({ ...form, email: event.target.value })}
+              disabled={sending}
+              className="field"
+              autoComplete="email"
+            />
+          </div>
+        </div>
 
-                {/* Error Message */}
-                {errorMessage && (
-                    <div className="mt-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400 text-sm">
-                        {errorMessage}
-                    </div>
-                )}
-            </div>
+        <div className="space-y-2">
+          <label htmlFor="comment-message" className="t-label block">
+            Comment
+          </label>
+          <textarea
+            id="comment-message"
+            value={form.message}
+            onChange={(event) => setForm({ ...form, message: event.target.value })}
+            disabled={sending}
+            rows={4}
+            className="field"
+            placeholder="Email stays private."
+          />
+        </div>
 
-            {/* Comments List */}
-            <div className="space-y-6">
-                {isLoading ? (
-                    <p className="text-[#9CA3AF] text-center py-8">Loading comments...</p>
-                ) : comments.length === 0 ? (
-                    <p className="text-[#9CA3AF] text-center py-8">
-                        No comments yet. Be the first to share your thoughts!
-                    </p>
-                ) : (
-                    comments.map((comment) => (
-                        <div
-                            key={comment.id}
-                            className="bg-[#161B26] border border-[#38BDF8]/10 rounded-xl p-6 hover:border-[#38BDF8]/30 transition"
-                        >
-                            <div className="flex items-start justify-between mb-3">
-                                <div>
-                                    <h4 className="font-semibold text-[#F9FAFB]">{comment.name}</h4>
-                                    <p className="text-xs text-[#9CA3AF] font-mono">{comment.date}</p>
-                                </div>
-                            </div>
+        <div className="flex items-center gap-6">
+          <button
+            type="submit"
+            disabled={sending}
+            className="group inline-flex items-baseline gap-2 font-serif text-lg transition-colors hover:text-ember disabled:opacity-50"
+          >
+            {sending ? "Posting" : "Post"}
+            <span className="text-muted transition-transform group-hover:translate-x-1">→</span>
+          </button>
+          <p role="status" aria-live="polite" className="t-note">
+            {sent && "Posted."}
+            {error}
+          </p>
+        </div>
+      </form>
 
-                            <p className="text-[#9CA3AF] leading-relaxed">{comment.message}</p>
-                        </div>
-                    ))
-                )}
-            </div>
-        </section>
-    );
+      {comments.length > 0 && (
+        <ul className="mt-12">
+          {comments.map((comment) => (
+            <li key={comment.id} className="border-t border-line py-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-serif text-lg">{comment.name}</p>
+                <p className="t-mono text-muted">{comment.date}</p>
+              </div>
+              <p className="t-body mt-2 whitespace-pre-line">{comment.message}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
 }
