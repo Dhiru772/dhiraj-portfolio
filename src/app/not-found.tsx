@@ -7,21 +7,17 @@ export default function NotFound() {
     <section className="shell flex min-h-[78svh] items-center pb-24 pt-32 md:pb-32">
       <div className="grid w-full items-center gap-12 md:grid-cols-12 md:gap-10">
         <Reveal className="md:col-span-6">
-          <p className="t-label">404 — Off the trail</p>
-          <h1 className="t-h1 mt-6">
-            You have wandered
-            <br />
-            off the ridge.
-          </h1>
+          <p className="t-label">404 — Page not found</p>
+          <h1 className="t-h1 mt-6">This page isn&apos;t here.</h1>
           <p className="t-lead mt-6 max-w-md italic text-muted">
-            This page is not on the map. The way back is short.
+            Maybe it moved, or maybe it never existed. The way back is short.
           </p>
           <div className="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-3">
             <Link
               href="/"
               className="group inline-flex items-baseline gap-2 font-serif text-lg text-text transition-colors hover:text-ember"
             >
-              Back to the ridge
+              Back home
               <span className="text-muted transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>

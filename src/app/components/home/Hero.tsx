@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="hero-media absolute inset-0">
         <Image
           src="/images/hero.jpg"
-          alt="Dhiraj standing on a ridge above Kathmandu at dusk, looking out over the valley"
+          alt="Dhiraj Sharma at dusk, silhouetted against the sky"
           fill
           priority
           sizes="100vw"
@@ -23,8 +23,8 @@ export default function Hero() {
 
       <div className="shell-wide relative z-10 flex h-full flex-col justify-between pb-8 pt-28 md:pb-12 md:pt-32">
         <div className="flex items-baseline justify-between gap-6">
-          <p className="t-mono hero-meta uppercase tracking-[0.2em]">Kathmandu, Nepal</p>
-          <p className="t-mono hero-meta uppercase tracking-[0.2em]">Portfolio — 2026</p>
+          <p className="t-mono hero-meta uppercase tracking-[0.2em]">dhiru.dev — Dhiraj Sharma</p>
+          <p className="t-mono hero-meta uppercase tracking-[0.2em]">Writing · Links · Notes</p>
         </div>
 
         <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-8">
@@ -35,7 +35,7 @@ export default function Hero() {
             <div className="mt-6 flex items-center gap-5 md:mt-8">
               <span className="hero-rule h-px w-12" aria-hidden="true" />
               <p className="t-mono hero-meta uppercase tracking-[0.22em]">
-                Software &amp; songs · 2,410 m
+                Writing, links &amp; things I make
               </p>
             </div>
           </div>
@@ -52,10 +52,10 @@ export default function Hero() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link
-                href="/work"
+                href="/writing"
                 className="hero-cta group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[0.95rem]"
               >
-                See the work
+                Read the writing
                 <span className="hero-cta-arrow flex h-9 w-9 items-center justify-center rounded-full group-hover:rotate-45">
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 13L13 3M13 3H5M13 3v8" stroke="currentColor" strokeWidth="1.4" />
@@ -64,10 +64,10 @@ export default function Hero() {
               </Link>
 
               <Link
-                href="/listen"
+                href="/links"
                 className="hero-link group inline-flex items-center gap-2 font-sans text-[0.7rem] font-medium uppercase tracking-[0.18em]"
               >
-                Hear a song
+                Browse the links
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
@@ -77,9 +77,8 @@ export default function Hero() {
         </div>
 
         <div className="hero-border mt-10 flex items-end justify-between gap-6 border-t pt-5 md:mt-14">
-          <p className="plate-meta">Plate 01 — The valley, from the ridge</p>
+          <p className="plate-meta">Notes, links, and occasional things</p>
           <div className="flex items-center gap-6">
-            <p className="plate-meta hidden sm:block">27.7172° N · 85.3240° E</p>
             <span className="scroll-cue" aria-hidden="true" />
           </div>
         </div>

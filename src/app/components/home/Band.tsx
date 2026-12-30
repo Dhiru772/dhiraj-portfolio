@@ -9,7 +9,7 @@ export default function Band() {
         <div className="photo relative min-h-[44svh] md:min-h-[72svh]">
           <Image
             src="/images/ridge.jpg"
-            alt="A pine ridge above the valley, late light"
+            alt="Hills in late light"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="warm object-cover"
@@ -17,7 +17,7 @@ export default function Band() {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-surface" />
           <p className="plate-meta absolute inset-x-5 bottom-5 md:inset-x-7 md:bottom-7">
-            The ridge above the valley — the long way home
+            Last light
           </p>
         </div>
 

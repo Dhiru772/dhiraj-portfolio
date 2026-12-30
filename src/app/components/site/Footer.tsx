@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const LINKS = [
-  { href: "/work", label: "Work" },
   { href: "/writing", label: "Writing" },
+  { href: "/links", label: "Links" },
+  { href: "/work", label: "Work" },
   { href: "/listen", label: "Listening" },
   { href: "/about", label: "About" },
 ];
@@ -13,6 +14,7 @@ const ELSEWHERE = [
   { href: "https://github.com/Dhiru772", label: "GitHub", external: true },
   { href: "https://www.linkedin.com/in/dhiraj-sharma-504654281/", label: "LinkedIn", external: true },
   { href: "https://www.youtube.com/@dhiru772", label: "YouTube", external: true },
+  { href: "/feed.xml", label: "RSS", external: false },
 ];
 
 export default function Footer() {
@@ -35,8 +37,7 @@ export default function Footer() {
           <div className="md:col-span-6">
             <p className="font-serif text-xl tracking-tight">Dhiraj Sharma</p>
             <p className="t-body mt-3 max-w-sm">
-              Software in the week, songs when the week is over. Most weekends I am somewhere
-              above the valley.
+              Developer, writer, and occasional songwriter. Notes, links, and things I make.
             </p>
           </div>
 
@@ -83,12 +84,9 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="t-mono text-muted">© {new Date().getFullYear()} Dhiraj Sharma</p>
-          <div className="flex items-center gap-6">
-            <p className="t-mono text-muted">Kathmandu, Nepal · 27.7°N 85.3°E</p>
-            <a href="#main" className="t-mono text-muted transition-colors hover:text-ember">
-              Top ↑
-            </a>
-          </div>
+          <a href="#main" className="t-mono text-muted transition-colors hover:text-ember">
+            Top ↑
+          </a>
         </div>
       </div>
     </footer>

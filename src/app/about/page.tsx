@@ -6,7 +6,7 @@ import Reveal from "../components/site/Reveal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Dhiraj Sharma — developer, reader, and occasional songwriter in Kathmandu, Nepal.",
+    "Dhiraj Sharma — developer, writer, and occasional songwriter. Notes, links, and things I make.",
 };
 
 const CHRONICLE = [
@@ -35,10 +35,10 @@ export default function AboutPage() {
         <Reveal>
           <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
             <p className="t-label">About</p>
-            <p className="t-mono text-muted">Kathmandu, Nepal</p>
+            <p className="t-mono text-muted">dhiru.dev</p>
           </div>
           <h1 className="t-h1 mt-8 max-w-3xl">
-            A developer from Kathmandu, and a few other things.
+            A developer, and a few other things.
           </h1>
         </Reveal>
 
@@ -46,8 +46,8 @@ export default function AboutPage() {
           <div className="md:col-span-6">
             <div className="space-y-6">
               <p className="t-lead text-text">
-                I grew up in Kathmandu and have never really left the valley — though I keep
-                going up the hills around it, which is the next best thing.
+                I&apos;m Dhiraj Sharma — a developer and student from Kathmandu, Nepal. I
+                write software, and sometimes songs.
               </p>
               <p className="t-body">
                 I write software because I like the moment a messy problem becomes a small,
@@ -61,17 +61,21 @@ export default function AboutPage() {
                 and slowly, and occasionally let one out.
               </p>
               <p className="t-body">
-                If you want the short version: I build things, I read a lot, and I would rather
-                be on a ridge than in a mall.
+                This site is where I keep it all: notes on software, links I think are worth
+                your time, the odd song, and a short &ldquo;Now&rdquo; that changes when life
+                does.
               </p>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
-              <Link href="/work" className="link-ember t-note">
-                The work
-              </Link>
               <Link href="/writing" className="link-ember t-note">
                 The writing
+              </Link>
+              <Link href="/links" className="link-ember t-note">
+                The links
+              </Link>
+              <Link href="/work" className="link-ember t-note">
+                The work
               </Link>
               <Link href="/listen" className="link-ember t-note">
                 The song
@@ -84,7 +88,7 @@ export default function AboutPage() {
               <div className="photo relative aspect-[4/5] w-full">
                 <Image
                   src="/images/portrait.jpg"
-                  alt="Dhiraj Sharma on a rooftop in Kathmandu, the Himalaya behind him"
+                  alt="Dhiraj Sharma, portrait"
                   fill
                   sizes="(min-width: 768px) 45vw, 100vw"
                   className="object-cover"
@@ -93,7 +97,7 @@ export default function AboutPage() {
                 />
               </div>
               <figcaption className="t-mono mt-3 text-muted">
-                Kathmandu, on a clear morning
+                Dhiraj Sharma
               </figcaption>
             </figure>
           </div>

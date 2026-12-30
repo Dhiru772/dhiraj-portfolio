@@ -32,18 +32,25 @@ export const metadata: Metadata = {
     template: "%s — Dhiraj Sharma",
   },
   description:
-    "I write software, and sometimes songs. Both are about structure and feeling. Developer in Kathmandu, Nepal.",
+    "I write software, and sometimes songs. Both are about structure and feeling. Notes, links, and things I make by Dhiraj Sharma.",
   keywords: [
     "Dhiraj Sharma",
-    "developer",
-    "Kathmandu",
-    "Nepal",
-    "software engineer",
+    "dhiru.dev",
+    "blog",
+    "personal site",
+    "software developer",
     "writer",
     "musician",
+    "notes",
+    "links",
   ],
   authors: [{ name: "Dhiraj Sharma", url: "https://www.sharmadhiraj.com.np" }],
   creator: "Dhiraj Sharma",
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -61,6 +68,34 @@ export const metadata: Metadata = {
       "I write software, and sometimes songs. Both are about structure and feeling.",
     images: ["/images/hero.jpg"],
   },
+};
+
+const SITE_URL = "https://www.sharmadhiraj.com.np";
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Dhiraj Sharma",
+      url: SITE_URL,
+      jobTitle: "Software developer",
+      sameAs: [
+        "https://github.com/Dhiru772",
+        "https://www.youtube.com/@dhiru772",
+        "https://www.linkedin.com/in/dhiraj-sharma-504654281/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "dhiru.dev",
+      alternateName: "Dhiraj Sharma",
+      author: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 // Runs before first paint: no flash of the wrong theme, and no hidden content
@@ -94,6 +129,10 @@ export default function RootLayout({
         <Script id="theme-boot" strategy="beforeInteractive">
           {bootScript}
         </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-bg focus:px-4 focus:py-2 focus:text-sm"

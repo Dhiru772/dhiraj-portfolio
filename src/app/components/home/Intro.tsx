@@ -2,7 +2,7 @@ import Image from "next/image";
 import Reveal from "../site/Reveal";
 
 const INTRO =
-  "I started in 2023 as a student with more curiosity than sense, and I am still going. When the screen is off I am on a hill, or in a song, or reading about why people do the things they do.";
+  "I started in 2023 as a student with more curiosity than sense, and I am still going. This site is my corner of the internet: notes on software, links worth keeping, and whatever I happen to be making.";
 
 const FACTS = [
   { label: "Based", value: "Kathmandu, Nepal" },
@@ -43,7 +43,7 @@ export default function Intro() {
             <div className="photo relative aspect-[4/5] w-full overflow-hidden rounded-[16px]">
               <Image
                 src="/images/fog-lake.jpg"
-                alt="Dhiraj with a cup of tea, cloud sitting on the hills behind him"
+                alt="Dhiraj Sharma holding a cup of tea"
                 fill
                 sizes="(min-width: 768px) 34vw, 92vw"
                 className="warm object-cover"
@@ -51,12 +51,12 @@ export default function Intro() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
               <p className="plate-meta absolute inset-x-5 bottom-5">
-                Above the valley — one cup of tea
+                One cup of tea
               </p>
             </div>
             <figcaption className="t-mono mt-4 flex items-center justify-between text-muted">
-              <span>27.7172° N · 85.3240° E</span>
-              <span>1,820 m</span>
+              <span>Dhiraj Sharma</span>
+              <span>Tea break</span>
             </figcaption>
           </figure>
         </Reveal>

@@ -2,28 +2,49 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "../site/Reveal";
 
-const DOORS = [
+type Door = {
+  href: string;
+  index: string;
+  meta: string;
+  title: string;
+  note: string;
+  image: string;
+  position: string;
+  contain?: boolean;
+};
+
+const DOORS: Door[] = [
   {
-    href: "/work",
+    href: "/writing",
     index: "01",
-    meta: "Systems",
-    title: "Work",
-    note: "Things I built, the decisions behind them, and what broke.",
+    meta: "Blog",
+    title: "Writing",
+    note: "Notes on software, and the occasional idea that will not leave.",
     image: "/images/dusk-street.jpg",
     position: "50% 42%",
   },
   {
-    href: "/writing",
+    href: "/links",
     index: "02",
-    meta: "Notes",
-    title: "Writing",
-    note: "Notes on software, and the occasional idea that will not leave.",
-    image: "/images/fog-road.jpg",
-    position: "50% 45%",
+    meta: "Bookmarks",
+    title: "Links",
+    note: "Where to find me, and the places I keep coming back to.",
+    image: "/images/patan.jpg",
+    position: "55% 30%",
+  },
+  {
+    href: "/work",
+    index: "03",
+    meta: "Systems",
+    title: "Work",
+    note: "Things I built, the decisions behind them, and what broke.",
+    image: "/barber.png",
+    position: "50% 40%",
+    contain: true,
   },
   {
     href: "/listen",
-    index: "03",
+    index: "04",
     meta: "Songs",
     title: "Listening",
     note: "One original song, and something to play depending on your mood.",
@@ -37,26 +58,46 @@ export default function Doors() {
     <section className="shell pb-24 md:pb-36">
       <Reveal>
         <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
-          <p className="t-label">02 — Three ways in</p>
+          <p className="t-label">02 — Around the site</p>
           <p className="t-mono hidden uppercase tracking-[0.18em] text-muted sm:block">
-            Work · Writing · Listening
+            Writing · Links · Work · Listening
           </p>
         </div>
       </Reveal>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-3 md:gap-7">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 md:gap-7">
         {DOORS.map((door, i) => (
           <Reveal key={door.href} delay={i * 90}>
             <Link href={door.href} className="group block">
               <div className="photo relative aspect-[4/5] w-full overflow-hidden rounded-[16px]">
-                <Image
-                  src={door.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 30vw, 92vw"
-                  className="warm object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
-                  style={{ objectPosition: door.position }}
-                />
+                {door.contain ? (
+                  <>
+                    <Image
+                      src={door.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 30vw, 92vw"
+                      aria-hidden="true"
+                      className="scale-125 object-cover opacity-40 blur-xl"
+                    />
+                    <Image
+                      src={door.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 30vw, 92vw"
+                      className="object-contain p-4 pb-20"
+                    />
+                  </>
+                ) : (
+                  <Image
+                    src={door.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 30vw, 92vw"
+                    className="warm object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
+                    style={{ objectPosition: door.position }}
+                  />
+                )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/95 via-night/25 to-night/10" />
                 <div className="pointer-events-none absolute inset-0 rounded-[16px] border border-white/10" />
 

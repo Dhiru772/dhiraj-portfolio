@@ -32,7 +32,7 @@ export default function Contact() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
               </span>
               <p className="t-mono uppercase tracking-[0.18em] text-muted">
-                Kathmandu · GMT+5:45
+                Open to messages
               </p>
             </div>
           </Reveal>

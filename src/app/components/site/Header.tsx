@@ -6,8 +6,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 const NAV = [
-  { href: "/work", label: "Work" },
   { href: "/writing", label: "Writing" },
+  { href: "/links", label: "Links" },
+  { href: "/work", label: "Work" },
   { href: "/listen", label: "Listening" },
   { href: "/about", label: "About" },
 ];
@@ -115,7 +116,7 @@ export default function Header() {
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
               {NAV.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
@@ -147,7 +148,7 @@ export default function Header() {
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="nav-icon-btn flex h-9 w-9 items-center justify-center rounded-full transition-all active:translate-y-px md:hidden"
+                className="nav-icon-btn flex h-9 w-9 items-center justify-center rounded-full transition-all active:translate-y-px lg:hidden"
               >
                 {open ? (
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
@@ -166,21 +167,23 @@ export default function Header() {
 
       {/* Mobile sheet */}
       <div
-        className={`fixed inset-0 z-40 bg-night transition-opacity duration-400 md:hidden ${
+        className={`fixed inset-0 z-40 bg-night transition-opacity duration-400 lg:hidden ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!open}
       >
-        <div className="pointer-events-none absolute inset-0 opacity-[0.16]">
-          <Image
-            src="/images/fog-road.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: "50% 40%" }}
-          />
-        </div>
+        {open && (
+          <div className="pointer-events-none absolute inset-0 opacity-[0.16]">
+            <Image
+              src="/images/dusk-street.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+              style={{ objectPosition: "50% 45%" }}
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/70 to-night" />
 
         <nav className="shell relative flex h-full flex-col justify-center gap-1 pb-24 pt-24" aria-label="Mobile">
@@ -202,11 +205,10 @@ export default function Header() {
           ))}
           <div className="mt-12 flex items-end justify-between gap-6">
             <p className="t-note text-cream/55">
-              Kathmandu, Nepal
-              <br />
               dhirajsharma9848@gmail.com
+              <br />
+              Writing · Links · Notes
             </p>
-            <p className="t-mono text-cream/35">27.7°N 85.3°E</p>
           </div>
         </nav>
       </div>
