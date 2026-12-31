@@ -83,8 +83,23 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
     return () => {
+      window.removeEventListener("keydown", onKey);
       document.documentElement.style.overflow = "";
     };
   }, [open]);
@@ -147,8 +162,9 @@ export default function Header() {
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
+                aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="nav-icon-btn flex h-9 w-9 items-center justify-center rounded-full transition-all active:translate-y-px lg:hidden"
+                className="nav-icon-btn flex h-9 items-center gap-2 rounded-full pl-2.5 pr-3 transition-all active:translate-y-px lg:hidden"
               >
                 {open ? (
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
@@ -159,6 +175,9 @@ export default function Header() {
                     <path d="M3 7h18M3 12h18M3 17h18" />
                   </svg>
                 )}
+                <span className="font-sans text-[0.62rem] font-medium uppercase tracking-[0.18em]">
+                  {open ? "Close" : "Menu"}
+                </span>
               </button>
             </div>
           </div>
@@ -167,6 +186,7 @@ export default function Header() {
 
       {/* Mobile sheet */}
       <div
+        id="mobile-menu"
         className={`fixed inset-0 z-40 bg-night transition-opacity duration-400 lg:hidden ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}

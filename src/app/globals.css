@@ -663,6 +663,30 @@ html[data-mode="day"] .nav-glass {
   box-shadow: var(--nav-shadow-scrolled);
 }
 
+/* Small screens: keep the bar rock-solid. The 3D tilt, backdrop blur and
+   will-change layer can make a fixed header flicker or vanish on mobile
+   browsers while scrolling; a flat opaque pill never does. */
+@media (max-width: 1023.98px) {
+  .nav-glass,
+  .nav-glass.is-scrolled {
+    transform: none;
+    will-change: auto;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(20, 15, 10, 0.94), rgba(11, 8, 6, 0.96));
+  }
+
+  html[data-mode="day"] .nav-glass,
+  html[data-mode="day"] .nav-glass.is-scrolled {
+    background: linear-gradient(180deg, rgba(255, 252, 246, 0.96), rgba(243, 234, 220, 0.96));
+  }
+
+  .nav-glass::before,
+  .nav-glass::after {
+    display: none;
+  }
+}
+
 .nav-brand {
   color: var(--nav-fg);
   transition: opacity 0.25s ease;
@@ -689,7 +713,7 @@ html[data-mode="day"] .nav-glass {
 .nav-icon-btn {
   border: 1px solid var(--nav-icon-border);
   background: var(--nav-icon-bg);
-  color: var(--nav-fg-soft);
+  color: var(--nav-fg);
   box-shadow: var(--nav-icon-shadow);
 }
 
