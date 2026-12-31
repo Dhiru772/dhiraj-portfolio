@@ -2,7 +2,12 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
-const blogsDirectory = path.join(process.cwd(), 'content/blogs');
+const blogsDirectory = path.resolve(process.cwd(), 'content/blogs');
+const SAFE_BLOG_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function isSafeBlogSlug(slug: string): boolean {
+  return SAFE_BLOG_SLUG.test(slug);
+}
 
 export interface BlogPost {
   slug: string;
@@ -51,7 +56,20 @@ export function getAllBlogPosts(): BlogPost[] {
 // Get single post by slug
 export function getBlogPostBySlug(slug: string): BlogPost | null {
   try {
-    const fullPath = path.join(blogsDirectory, `${slug}.md`);
+    if (!isSafeBlogSlug(slug)) {
+      return null;
+    }
+
+    const fullPath = path.resolve(blogsDirectory, `${slug}.md`);
+    const relativePath = path.relative(blogsDirectory, fullPath);
+    if (
+      relativePath.startsWith('..') ||
+      path.isAbsolute(relativePath) ||
+      relativePath.includes(path.sep)
+    ) {
+      return null;
+    }
+
     if (!fs.existsSync(fullPath)) {
       return null;
     }

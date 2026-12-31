@@ -8,7 +8,6 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 interface Comment {
   id: string;
   name: string;
-  email: string;
   message: string;
   date: string;
 }

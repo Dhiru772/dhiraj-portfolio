@@ -117,7 +117,7 @@ export default function MoodRecommender({ mode = 'full', initialExpanded = false
 
         const timer = setTimeout(async () => {
             try {
-                const searchUrl = `https://api.themoviedb.org/3/search/movie?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}&query=${encodeURIComponent(likeText.trim())}`;
+                const searchUrl = `/api/tmdb?action=search&query=${encodeURIComponent(likeText.trim())}`;
                 const res = await fetch(searchUrl);
                 if (res.ok) {
                     const data = await res.json();
@@ -173,7 +173,7 @@ export default function MoodRecommender({ mode = 'full', initialExpanded = false
                 const searchVal = likeText.trim();
                 setMovieSearchQuery(searchVal);
                 
-                const searchUrl = `https://api.themoviedb.org/3/search/movie?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}&query=${encodeURIComponent(searchVal)}`;
+                const searchUrl = `/api/tmdb?action=search&query=${encodeURIComponent(searchVal)}`;
                 const searchRes = await fetch(searchUrl, { cache: 'no-store' });
                 
                 if (searchRes.ok) {
@@ -183,7 +183,7 @@ export default function MoodRecommender({ mode = 'full', initialExpanded = false
                         const movieId = firstMovie.id;
                         setMatchedMovieTitle(firstMovie.title);
 
-                        const recsUrl = `https://api.themoviedb.org/3/movie/${movieId}/recommendations?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}`;
+                        const recsUrl = `/api/tmdb?action=recommendations&id=${movieId}`;
                         const recsRes = await fetch(recsUrl, { cache: 'no-store' });
                         if (recsRes.ok) {
                             const recsData = await recsRes.json();
@@ -247,7 +247,7 @@ export default function MoodRecommender({ mode = 'full', initialExpanded = false
 
                 // Discover fetch (random page from 1-3 to vary selections on shuffle)
                 const pageNum = Math.floor(Math.random() * 3) + 1;
-                const discoverUrl = `https://api.themoviedb.org/3/discover/movie?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}&with_genres=${genreIds.join(',')}${excludeParam}${langParam}&sort_by=popularity.desc&page=${pageNum}&region=IN`;
+                const discoverUrl = `/api/tmdb?action=discover&with_genres=${genreIds.join(',')}${excludeParam}${langParam}&page=${pageNum}`;
                 
                 const discoverRes = await fetch(discoverUrl, { cache: 'no-store' });
                 
@@ -265,7 +265,7 @@ export default function MoodRecommender({ mode = 'full', initialExpanded = false
                     const defaultGenres = MOOD_RECOMMENDATIONS[selectedMood][timeOfDay].genres.filter(
                         (id) => (watchingWith === 'Family' ? id !== 27 : true)
                     );
-                    const discoverUrlFb1 = `https://api.themoviedb.org/3/discover/movie?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}&with_genres=${defaultGenres.join(',')}${excludeParam}${langParam}&sort_by=popularity.desc&page=1&region=IN`;
+                    const discoverUrlFb1 = `/api/tmdb?action=discover&with_genres=${defaultGenres.join(',')}${excludeParam}${langParam}&page=1`;
                     const resFb1 = await fetch(discoverUrlFb1, { cache: 'no-store' });
                     if (resFb1.ok) {
                         const dataFb1 = await resFb1.json();
@@ -282,7 +282,7 @@ export default function MoodRecommender({ mode = 'full', initialExpanded = false
                     const defaultGenres = MOOD_RECOMMENDATIONS[selectedMood][timeOfDay].genres.filter(
                         (id) => (watchingWith === 'Family' ? id !== 27 : true)
                     );
-                    const discoverUrlFb2 = `https://api.themoviedb.org/3/discover/movie?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}&with_genres=${defaultGenres.join(',')}${excludeParam}&sort_by=popularity.desc&page=1&region=IN`;
+                    const discoverUrlFb2 = `/api/tmdb?action=discover&with_genres=${defaultGenres.join(',')}${excludeParam}&page=1`;
                     const resFb2 = await fetch(discoverUrlFb2, { cache: 'no-store' });
                     if (resFb2.ok) {
                         const dataFb2 = await resFb2.json();

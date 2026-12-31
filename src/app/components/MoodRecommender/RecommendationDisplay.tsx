@@ -53,7 +53,7 @@ export default function RecommendationDisplay({
         return (
             <div className="p-6 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400">
                 <p>Couldn&apos;t fetch recommendations: {error}</p>
-                <p className="text-sm mt-2">Make sure NEXT_PUBLIC_TMDB_API_KEY is set in .env.local</p>
+                <p className="text-sm mt-2">Make sure TMDB_API_KEY is set in the server environment</p>
             </div>
         );
     }
